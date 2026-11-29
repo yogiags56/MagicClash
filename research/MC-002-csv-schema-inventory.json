@@ -1,0 +1,157 @@
+[
+  {
+    "path": "assets/csv/achievements.csv",
+    "parsed_rows": 81,
+    "columns": 14
+  },
+  {
+    "path": "assets/csv/alliance_badges.csv",
+    "parsed_rows": 52,
+    "columns": 3
+  },
+  {
+    "path": "assets/csv/alliance_portal.csv",
+    "parsed_rows": 3,
+    "columns": 6
+  },
+  {
+    "path": "assets/csv/animations.csv",
+    "parsed_rows": 594,
+    "columns": 14
+  },
+  {
+    "path": "assets/csv/billing_packages.csv",
+    "parsed_rows": 7,
+    "columns": 8
+  },
+  {
+    "path": "assets/csv/building_classes.csv",
+    "parsed_rows": 9,
+    "columns": 6
+  },
+  {
+    "path": "assets/csv/buildings.csv",
+    "parsed_rows": 186,
+    "columns": 89
+  },
+  {
+    "path": "assets/csv/characters.csv",
+    "parsed_rows": 82,
+    "columns": 56
+  },
+  {
+    "path": "assets/csv/credits.csv",
+    "parsed_rows": 51,
+    "columns": 2
+  },
+  {
+    "path": "assets/csv/decos.csv",
+    "parsed_rows": 39,
+    "columns": 15
+  },
+  {
+    "path": "assets/csv/effects.csv",
+    "parsed_rows": 652,
+    "columns": 19
+  },
+  {
+    "path": "assets/csv/experience_levels.csv",
+    "parsed_rows": 302,
+    "columns": 2
+  },
+  {
+    "path": "assets/csv/faq.csv",
+    "parsed_rows": 24,
+    "columns": 3
+  },
+  {
+    "path": "assets/csv/globals.csv",
+    "parsed_rows": 252,
+    "columns": 11
+  },
+  {
+    "path": "assets/csv/heroes.csv",
+    "parsed_rows": 82,
+    "columns": 40
+  },
+  {
+    "path": "assets/csv/hints.csv",
+    "parsed_rows": 103,
+    "columns": 6
+  },
+  {
+    "path": "assets/csv/leagues.csv",
+    "parsed_rows": 64,
+    "columns": 21
+  },
+  {
+    "path": "assets/csv/locales.csv",
+    "parsed_rows": 13,
+    "columns": 6
+  },
+  {
+    "path": "assets/csv/missions.csv",
+    "parsed_rows": 30,
+    "columns": 29
+  },
+  {
+    "path": "assets/csv/news.csv",
+    "parsed_rows": 5,
+    "columns": 18
+  },
+  {
+    "path": "assets/csv/npcs.csv",
+    "parsed_rows": 54,
+    "columns": 11
+  },
+  {
+    "path": "assets/csv/obstacles.csv",
+    "parsed_rows": 30,
+    "columns": 19
+  },
+  {
+    "path": "assets/csv/particle_emitters.csv",
+    "parsed_rows": 581,
+    "columns": 29
+  },
+  {
+    "path": "assets/csv/projectiles.csv",
+    "parsed_rows": 48,
+    "columns": 14
+  },
+  {
+    "path": "assets/csv/resource_packs.csv",
+    "parsed_rows": 11,
+    "columns": 6
+  },
+  {
+    "path": "assets/csv/resources.csv",
+    "parsed_rows": 6,
+    "columns": 13
+  },
+  {
+    "path": "assets/csv/shields.csv",
+    "parsed_rows": 5,
+    "columns": 9
+  },
+  {
+    "path": "assets/csv/spells.csv",
+    "parsed_rows": 26,
+    "columns": 38
+  },
+  {
+    "path": "assets/csv/texts.csv",
+    "parsed_rows": 1289,
+    "columns": 12
+  },
+  {
+    "path": "assets/csv/townhall_levels.csv",
+    "parsed_rows": 12,
+    "columns": 34
+  },
+  {
+    "path": "assets/csv/traps.csv",
+    "parsed_rows": 9,
+    "columns": 32
+  }
+]
