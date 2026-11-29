@@ -22,25 +22,21 @@
 - `assets/csv/` entries: 31
 - `assets/sc/` entries: 20
 
-Generate a metadata-only archive inventory with:
-
-```sh
-python3 tools/apk_inventory.py /path/to/clash-of-clans-5-2.apk -o research/apk-inventory.json
-```
-
 ## Current milestone
 
-**MC-001 — APK Baseline & Asset Inventory** (initial pass)
+**MC-002 — Legacy CSV Decoder** (completed for `assets/csv/*.csv`)
 
-- [x] Locate and reopen the uploaded APK.
-- [x] Validate ZIP archive integrity.
-- [x] Record source SHA-256 and archive inventory.
-- [x] Identify high-level asset groups and candidate data tables.
-- [ ] Decode and document the proprietary asset/container format.
-- [ ] Decode binary Android manifest and identify exact package/version metadata.
-- [ ] Build a safe, reproducible asset extraction/conversion pipeline.
+- [x] Reopen and hash-identify the uploaded APK.
+- [x] Validate ZIP archive integrity and inventory its entries.
+- [x] Confirm the legacy CSV header and raw LZMA1 payload layout against all 31 CSV files.
+- [x] Decode all 31 CSV files and validate UTF-8 output.
+- [x] Add a reproducible decoder and unit tests.
+- [x] Record metadata-only table row/column counts.
+- [ ] Verify exact package name and internal app version from Android metadata.
+- [ ] Decode and render the proprietary `.sc` visual containers.
+- [ ] Build an asset extraction/conversion pipeline for the J2ME runtime.
 
-See [`research/MC-001-apk-baseline.md`](research/MC-001-apk-baseline.md) for evidence and limitations.
+See [MC-001 APK baseline](research/MC-001-apk-baseline.md) and [MC-002 CSV decoder report](research/MC-002-csv-decoder.md).
 
 ## Runtime target
 
@@ -54,6 +50,22 @@ Initial engineering target: **MIDP 2.0 / CLDC 1.1**, with an adaptive renderer f
 - `tests/` — automated format, parser, simulation, and regression tests.
 - `docs/` — architecture, controls, gameplay, and build documentation.
 
+## Reproducible checks
+
+Run the CSV decoder unit tests:
+
+```sh
+python3 -m unittest discover -s tests -v
+```
+
+Decode CSV containers from the APK's extracted `assets/csv/` directory:
+
+```sh
+python3 tools/supercell_csv.py /path/to/assets/csv -o /tmp/magicclash-csv
+```
+
+The decoder writes files only to the output directory. Do not commit decoded proprietary payloads.
+
 ## Important note
 
-This repository currently contains project documentation and metadata tooling only. No playable J2ME build or verified asset decoder exists yet.
+The repository contains documentation, metadata tooling, and a validated CSV decoder. The `.sc` graphics/movie-clip format is not yet decoded, and there is no playable J2ME build yet.
