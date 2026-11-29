@@ -40,6 +40,7 @@
 - [x] Confirm the common observed outer LZMA-like header parameters.
 - [x] Probe decompression output for all 20 files and record the size-field discrepancy.
 - [x] Record native resource/movie-clip loader symbols as corroborating evidence.
+- [x] Add a bounded metadata-only SC decompression probe and regression tests.
 - [ ] Verify package name and internal app version from Android metadata.
 - [ ] Explain the one-byte discrepancy found in 12 of 20 SC decompression probes.
 - [ ] Parse SC object records, texture references, and animation structures.
@@ -61,10 +62,16 @@ Initial engineering target: **MIDP 2.0 / CLDC 1.1**, with an adaptive renderer f
 
 ## Reproducible checks
 
-Run the CSV decoder unit tests:
+Run the CSV decoder and SC probe unit tests:
 
 ```sh
 python3 -m unittest discover -s tests -v
+```
+
+Probe SC container metadata without writing proprietary decoded payloads:
+
+```sh
+python3 tools/supercell_sc_probe.py /path/to/assets/sc
 ```
 
 Decode CSV containers from the APK's extracted `assets/csv/` directory:
