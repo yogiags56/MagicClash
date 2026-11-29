@@ -21,22 +21,31 @@
 - Archive entries: 446
 - `assets/csv/` entries: 31
 - `assets/sc/` entries: 20
+- Internal package name and app version: not yet independently verified
 
-## Current milestone
+## Milestone status
 
-**MC-002 — Legacy CSV Decoder** (completed for `assets/csv/*.csv`)
+**MC-001 — APK Baseline:** completed.
 
-- [x] Reopen and hash-identify the uploaded APK.
-- [x] Validate ZIP archive integrity and inventory its entries.
-- [x] Confirm the legacy CSV header and raw LZMA1 payload layout against all 31 CSV files.
-- [x] Decode all 31 CSV files and validate UTF-8 output.
+**MC-002 — Legacy CSV Decoder:** completed for all 31 `assets/csv/*.csv` files.
+
+- [x] Confirm the 9-byte legacy header and raw LZMA1 layout.
+- [x] Decode all 31 CSV tables and validate UTF-8.
 - [x] Add a reproducible decoder and unit tests.
 - [x] Record metadata-only table row/column counts.
-- [ ] Verify exact package name and internal app version from Android metadata.
-- [ ] Decode and render the proprietary `.sc` visual containers.
-- [ ] Build an asset extraction/conversion pipeline for the J2ME runtime.
 
-See [MC-001 APK baseline](research/MC-001-apk-baseline.md) and [MC-002 CSV decoder report](research/MC-002-csv-decoder.md).
+**MC-003 — SC Container Reconnaissance:** initial probe completed; format analysis remains in progress.
+
+- [x] Inventory all 20 `.sc` containers and identify standard/low-resolution pairs.
+- [x] Confirm the common observed outer LZMA-like header parameters.
+- [x] Probe decompression output for all 20 files and record the size-field discrepancy.
+- [x] Record native resource/movie-clip loader symbols as corroborating evidence.
+- [ ] Verify package name and internal app version from Android metadata.
+- [ ] Explain the one-byte discrepancy found in 12 of 20 SC decompression probes.
+- [ ] Parse SC object records, texture references, and animation structures.
+- [ ] Reconstruct and visually validate one small original asset.
+
+See [MC-001 APK baseline](research/MC-001-apk-baseline.md), [MC-002 CSV decoder report](research/MC-002-csv-decoder.md), and [MC-003 SC reconnaissance](research/MC-003-sc-container.md).
 
 ## Runtime target
 
@@ -68,4 +77,4 @@ The decoder writes files only to the output directory. Do not commit decoded pro
 
 ## Important note
 
-The repository contains documentation, metadata tooling, and a validated CSV decoder. The `.sc` graphics/movie-clip format is not yet decoded, and there is no playable J2ME build yet.
+The repository contains documentation, metadata tooling, and a validated CSV decoder. The outer compression of the `.sc` files has been probed, but their proprietary object/texture/movie-clip schema is not yet decoded or rendered. There is no playable J2ME build yet.
