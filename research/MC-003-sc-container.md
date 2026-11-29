@@ -98,3 +98,28 @@ These names corroborate a native resource-loading and movie-clip abstraction. Th
 ## Reproducibility notes
 
 The APK is not stored in this repository. Re-run the inventory and probes against the user-supplied APK identified by the SHA-256 above. Keep proprietary decoded payloads local; commit only tools, metadata, test fixtures, and format documentation.
+
+## Small-container string evidence
+
+A bounded raw-LZMA probe of the small `debug.sc` payload produced 8,891 bytes. Printable strings include `debug_menu`, `debug_menu_button`, `debug_menu_item`, `debug_menu_text`, `debug_menu_wide`, and `preview_menu`. The `overlay.sc` probe exposed identifiers including `overlay_additive_SnowEffect`, `screen_overlay`, `additive`, and `multiply`.
+
+These strings support the interpretation that the decompressed payload contains named UI/movie-clip resources and rendering-related metadata. They do not yet identify the binary record boundaries or prove how referenced bitmap/shape data is encoded.
+
+## Probe utility and tests
+
+- `tools/supercell_sc_probe.py` performs a bounded, metadata-only decompression probe. It reports declared and observed output sizes, the size delta, EOS/input-consumption flags, a short decoded prefix, and a sample of printable strings. It does not write decoded payloads.
+- `tests/test_supercell_sc_probe.py` covers exact-size output, a preserved one-byte discrepancy, malformed headers, unsupported properties, and output-size limits.
+
+Run the probe against the extracted SC directory:
+
+```sh
+python3 tools/supercell_sc_probe.py /path/to/assets/sc
+```
+
+Emit machine-readable metadata:
+
+```sh
+python3 tools/supercell_sc_probe.py /path/to/assets/sc --json
+```
+
+The probe deliberately does not normalize the one-byte discrepancy or claim to parse the SC object format.
