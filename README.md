@@ -36,6 +36,15 @@
 
 **MC-003 — SC Container Reconnaissance:** initial probe completed; format analysis remains in progress.
 
+**MC-004 — SC String Index and CSV Cross-Reference:** candidate identifier indexing completed across all 20 SC containers; full record parsing remains in progress.
+
+- [x] Add a reproducible indexer for length-prefixed ASCII identifier candidates.
+- [x] Index all 20 SC containers (10,665 candidate occurrences).
+- [x] Cross-reference character and building resource groups against decoded CSV table fields.
+- [x] Add unit tests for the identifier indexer.
+- [ ] Parse SC record structures, texture references, and animation metadata.
+- [ ] Reconstruct and visually validate one original visual asset.
+
 - [x] Inventory all 20 `.sc` containers and identify standard/low-resolution pairs.
 - [x] Confirm the common observed outer LZMA-like header parameters.
 - [x] Probe decompression output for all 20 files and record the size-field discrepancy.
@@ -46,7 +55,7 @@
 - [ ] Parse SC object records, texture references, and animation structures.
 - [ ] Reconstruct and visually validate one small original asset.
 
-See [MC-001 APK baseline](research/MC-001-apk-baseline.md), [MC-002 CSV decoder report](research/MC-002-csv-decoder.md), and [MC-003 SC reconnaissance](research/MC-003-sc-container.md).
+See [MC-001 APK baseline](research/MC-001-apk-baseline.md), [MC-002 CSV decoder report](research/MC-002-csv-decoder.md), [MC-003 SC reconnaissance](research/MC-003-sc-container.md), and [MC-004 SC string index](research/MC-004-sc-string-index.md).
 
 ## Runtime target
 
@@ -62,10 +71,16 @@ Initial engineering target: **MIDP 2.0 / CLDC 1.1**, with an adaptive renderer f
 
 ## Reproducible checks
 
-Run the CSV decoder and SC probe unit tests:
+Run the CSV decoder, SC probe, and SC string index unit tests:
 
 ```sh
 python3 -m unittest discover -s tests -v
+```
+
+Index candidate SC resource identifiers (metadata only):
+
+```sh
+python3 tools/supercell_sc_strings.py /path/to/assets/sc
 ```
 
 Probe SC container metadata without writing proprietary decoded payloads:
